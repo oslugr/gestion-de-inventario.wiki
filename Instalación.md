@@ -29,6 +29,8 @@ WorkingDirectory=/Cambiar por carpeta donde se ha clonado el repo/
 WantedBy=multi-user.target
 ```
 
+**¡¡¡Recuerda cambiar el usuario y el directorio de trabajo!!!**
+
 ```bash
 systemctl daemon-reload
 systemctl start gestion-inventario
