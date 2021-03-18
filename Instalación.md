@@ -1,4 +1,4 @@
-Para instalarlo, simplemente clonar el repositorio en la carpeta de webs de apache, nginx, etc. Para instalar todas las dependencias necesarias ejecutar los siguientes comandos:
+Para instalarlo, simplemente clonar el repositorio en la carpeta en la que se quiera alojar. Para instalar todas las dependencias necesarias ejecutar los siguientes comandos:
 
 ```bash
 cd carpeta-del-repo
