@@ -42,4 +42,4 @@ systemctl start gestion-inventario
 systemctl enable gestion-inventario
 ```
 
-El servidor estará funcionando en el puerto `3000`, si se quiere cambiar
+El servidor estará funcionando en el puerto `3000`, si se quiere cambiar se podrá hacer en la línea `6` del archivo `index.js`.
