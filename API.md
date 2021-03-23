@@ -49,7 +49,7 @@ Todos los métodos de la API se pueden probar con el programa [Insomnia](https:/
     {
 	"voltaje": ,     // Número con el voltaje del transformador
         "amperaje": ,    // Número con el amperaje del transformador
-        "corresponde": { // Portátil o componente al que el transformador corresponde
+        "corresponde": { // OPCIONAL: Portátil o componente al que el transformador corresponde
             "tipo": "Componente", // "Portatil" o "Componente"
             "id":                 // Id del portátil o componente
         }
@@ -57,3 +57,48 @@ Todos los métodos de la API se pueden probar con el programa [Insomnia](https:/
     ```
 * __`PUT`__ `/api/transformador/:id`: Modifica la información del transformador. En body será el mismo que en el anterior método
 * __`DELETE`__ `/api/transformador/:id/`: Elimina el transformador identificado por su id.
+
+### Componentes
+
+* __`GET`__ `/api/componente`: Obtiene todos los componentes del sistema.
+* __`POST`__ `/api/componente`: Introduce una componente en el sistema. El body tendrá que tener el siguiente formato:
+    ```json
+    {
+	"tipo": "",          // String con el tipo de componente
+	"estado": "",        // String con el estado del componente. Solo valores válidos: 'Desconocido', 'Bueno', 'Regular', 'Por revisar', 'No aprovechable', 'Roto'
+	"observaciones": "", // OPCIONAL: String con las observaciones del componente
+ 	"caracteristicas": [ // OPCIONAL: Array con las características del componente
+		{"nombre": "", "valor": ""}, // Cada una tendrá el siguiente formato
+		{"nombre": "", "valor": ""}
+	]
+    }
+    ```
+* __`POST`__ `/api/componente/:id/característica`: Introduce una característica a una componente identificada con el id especificado. El body tendrá que tener el siguiente formato:
+    ```json
+    {
+	"nombre": "",    // String con el nombre
+	"valor": ""      // String con el valor
+    }
+    ```
+* __`PUT`__ `/api/componente/:id`: Modifica una componente en el sistema. El body tendrá que tener el siguiente formato:
+    ```json
+    {
+	"tipo": "",          // String con el tipo de componente
+	"estado": "",        // String con el estado del componente. Solo valores válidos: 'Desconocido', 'Bueno', 'Regular', 'Por revisar', 'No aprovechable', 'Roto'
+	"observaciones": "", // OPCIONAL: String con las observaciones del componente
+ 	"caracteristicas": [ // OPCIONAL: Array con las características del componente
+		{"nombre": "", "valor": ""}, // Cada una tendrá el siguiente formato
+		{"nombre": "", "valor": ""}
+	]
+    }
+    ```
+* __`PUT`__ `/api/componente/característica/:id`: Modifica una característica especifica, identificada por su id. El body tendrá que tener el siguiente formato:
+    ```json
+    {
+	"nombre": "",    // String con el nombre
+	"valor": ""      // String con el valor
+    }
+    ```
+* __`PUT`__ `/api/componente/:id/estado/:estado`: Modifica el estado de un componente. El estado solo podrá ser alguno de los siguientes valores: 'Desconocido', 'Bueno', 'Regular', 'Por revisar', 'No aprovechable', 'Roto'.
+* __`DELETE`__ `/api/componente/:id/`: Elimina una componente en el sistema identificada por su id. Elimina también todas sus características
+* __`DELETE`__ `/api/componente/caracteristica/:id/`: Elimina una característica del sistema identificada por su id.
