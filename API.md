@@ -40,3 +40,20 @@ Todos los métodos de la API se pueden probar con el programa [Insomnia](https:/
 * __`PUT`__ `/api/cable/:id/:tipo/:version_tipo`: Modifica el cable identificado con el id especificado
 * __`DELETE`__ `/api/cable/:tipo/:version_tipo`: Elimina un cable con un tipo y versión específicos.
 * __`DELETE`__ `/api/cable/:id/`: Elimina el cable identificado con la id especificada
+
+### Transformadores
+
+* __`GET`__ `/api/transformador`: Obtiene todos los transformadores del sistema.
+* __`POST`__ `/api/transformador/`: Introduce un transformador en el sistema. El body tendrá que tener el siguiente formato:
+    ```json
+    {
+	"voltaje": ,     // Número con el voltaje del transformador
+        "amperaje": ,    // Número con el amperaje del transformador
+        "corresponde": { // Portátil o componente al que el transformador corresponde
+            "tipo": "Componente", // "Portatil" o "Componente"
+            "id":                 // Id del portátil o componente
+        }
+    }
+    ```
+* __`PUT`__ `/api/transformador/:id`: Modifica la información del transformador. En body será el mismo que en el anterior método
+* __`DELETE`__ `/api/transformador/:id/`: Elimina el transformador identificado por su id.
