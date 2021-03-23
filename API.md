@@ -33,3 +33,10 @@ Todos los métodos de la API se pueden probar con el programa [Insomnia](https:/
     ```
 * __`DELETE`__ `/api/usuario/:username`: Elimina el usuario especificado en la ruta. Solo la puede realizar el `admin`.
 
+### Cables
+
+* __`GET`__ `/api/cable`: Obtiene todos los cables del sistema.
+* __`POST`__ `/api/cable/:tipo/:version_tipo`: Introduce un cable con un tipo y con la versión de este tipo. Por ejemplo `/api/cable/USB/2.0`.
+* __`PUT`__ `/api/cable/:id/:tipo/:version_tipo`: Modifica el cable identificado con el id especificado
+* __`DELETE`__ `/api/cable/:tipo/:version_tipo`: Elimina un cable con un tipo y versión específicos.
+* __`DELETE`__ `/api/cable/:id/`: Elimina el cable identificado con la id especificada
