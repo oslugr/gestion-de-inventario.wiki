@@ -102,3 +102,33 @@ Todos los métodos de la API se pueden probar con el programa [Insomnia](https:/
 * __`PUT`__ `/api/componente/:id/estado/:estado`: Modifica el estado de un componente. El estado solo podrá ser alguno de los siguientes valores: 'Desconocido', 'Bueno', 'Regular', 'Por revisar', 'No aprovechable', 'Roto'.
 * __`DELETE`__ `/api/componente/:id/`: Elimina una componente en el sistema identificada por su id. Elimina también todas sus características
 * __`DELETE`__ `/api/componente/caracteristica/:id/`: Elimina una característica del sistema identificada por su id.
+
+### Ordenadores
+
+* __`GET`__ `/api/ordenador`: Obtiene todos los ordenadores del sistema.
+* __`GET`__ `/api/ordenador/portatil`: Obtiene todos los portátiles del sistema.
+* __`GET`__ `/api/ordenador/sobremesa`: Obtiene todos los sobremesa del sistema.
+* __`GET`__ `/api/ordenador/info/:id`: Obtiene toda la información de un ordenador junto con sus componentes asociados
+* __`POST`__ `/api/ordenador/portatil`: Introduce un portatil en el sistema. El body tendrá que tener el siguiente formato:
+    ```json
+    {
+	"localizacion_taller": "",   // OPCIONAL: String con el identificador de localización en el taller
+	"estado": "",                // String con el estado del ordenador. Solo valores válidos: 'Desconocido', 'Bueno', 'Regular', 'Por revisar', 'No aprovechable', 'Roto'
+	"observaciones": ""          // OPCIONAL: String con las observaciones del componente
+    }
+    ```
+* __`POST`__ `/api/ordenador/sobremesa`: Introduce un sobremesa en el sistema. El body tendrá que tener el siguiente formato:
+    ```json
+    {
+	"localizacion_taller": "",   // OPCIONAL: String con el identificador de localización en el taller
+	"estado": "",                // String con el estado del ordenador. Solo valores válidos: 'Desconocido', 'Bueno', 'Regular', 'Por revisar', 'No aprovechable', 'Roto'
+	"observaciones": ""          // OPCIONAL: String con las observaciones del componente
+        "tamaño": ""                 // OPCIONAL: Tamaño del ordenador (ITX, MicroATX...)
+    }
+    ```
+* __`POST`__ `/api/ordenador/:id_ord/componente/:id_comp`: Asocia el componente con id `id_comp` al ordenador con id `id_ord`.
+* __`PUT`__ `/api/ordenador/:id`: Modifica un ordenador en el sistema. El body tendrá que tener el mismo formato que los `POST`.
+* __`DELETE`__ `/api/ordenador/:id_ord/componente/:id_comp`: Separa el componente con id `id_comp` del ordenador con id `id_ord`.
+* __`DELETE`__ `/api/ordenador/:id/`: Elimina el ordenador identificado con la id especificada sin eliminar sus componentes.
+* __`DELETE`__ `/api/ordenador/:id/componente`: Elimina el ordenador identificado con la id especificada junto todas sus componentes.
+
