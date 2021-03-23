@@ -132,3 +132,35 @@ Todos los métodos de la API se pueden probar con el programa [Insomnia](https:/
 * __`DELETE`__ `/api/ordenador/:id/`: Elimina el ordenador identificado con la id especificada sin eliminar sus componentes.
 * __`DELETE`__ `/api/ordenador/:id/componente`: Elimina el ordenador identificado con la id especificada junto todas sus componentes.
 
+### Localizaciones
+
+* __`GET`__ `/api/localizacion`: Obtiene todas las localizaciones del sistema.
+* __`POST`__ `/api/localizacion/:nombre`: Inserta una localización en el sistema.
+* __`PUT`__ `/api/localizacion/:nombre/:nuevo_nombre`: Modifica la localización identificada por `nombre`, modificándola al valor `nuevo_nombre`. 
+* __`DELETE`__ `/api/localizacion/:nombre`: Elimina la localización identificada por el nombre.
+
+### Recogidas
+
+Para entender las recogidas, primero es necesario entender como se han implementado. La recogida comprende al acto de entrega o recogida de ordenadores. Las donaciones de equipos se consideran del tipo entregas. Las recogidas de equipos que la gente dona se consideran del tipo recogidas. 
+
+* __`GET`__ `/api/recogida/:tipo`: Obtiene todas las recogidas por tipo del sistema. Los valores válidos serán 'Entrega' o 'Recogida'.
+* __`GET`__ `/api/recogida/:tipo/exportar`: Obtiene los datos a exportar de todas las recogidas por tipo del sistema. Los datos comprenderán los datos de cada recogida, junto con el número de elementos de cada tipo que las forman (cables, componentes, ordenadores, transformadores). Los valores válidos del `tipo` serán 'Entrega' o 'Recogida'.
+* __`GET`__ `/api/recogida/:id/cable`: Obtiene todos los cables de una recogida.
+* __`GET`__ `/api/recogida/:id/componente`: Obtiene todas las componentes de una recogida.
+* __`GET`__ `/api/recogida/:id/ordenador`: Obtiene todos los ordenadores de una recogida.
+* __`GET`__ `/api/recogida/:id/transformador`: Obtiene todos los transformadores de una recogida.
+* __`POST`__ `/api/recogida/`: Inserta una recogida. El body tiene que tener el siguiente formato:
+    ```json
+    {
+	"fecha": "",       // String con el formato YYYY-MM-DD
+	"tipo": "",        // String. Solo válido 'Entrega' o 'Recogida'
+	"localizacion": "" // String con la localización. Es necesario que esta exista previamente. 
+    }
+    ```
+* __`POST`__ `/api/recogida/:id/cable/:tipo/:version_tipo`: Crea un cable y lo añade a la recogida. 
+* __`POST`__ `/api/recogida/:id/transformador`: Crea un transformador y lo añade a la recogida. El body tiene que ser similar al que se utiliza para añadir un transformador en `POST` `/api/transformador`.
+* __`POST`__ `/api/recogida/:id/componente`: Crea un componente y lo añade a la recogida. El body tiene que ser similar al que se utiliza para añadir un componente en `POST` `/api/componente`.
+* __`POST`__ `/api/recogida/:id/portatil`: Crea un portátil y lo añade a la recogida. El body tiene que ser similar al que se utiliza para añadir un portátil en `POST` `/api/portatil`.
+* __`POST`__ `/api/recogida/:id/sobremesa`: Crea un sobremesa y lo añade a la recogida. El body tiene que ser similar al que se utiliza para añadir un sobremesa en `POST` `/api/sobremesa`. 
+* __`PUT`__ `/api/recogida/:id`: Modifica una recogida. El body a introducir debe ser como el del método `POST` `/api/recogida/` 
+* __`DELETE`__ `/api/recogida/:id`: Elimina una recogida.
